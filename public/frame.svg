@@ -1,0 +1,33 @@
+<svg width="600" height="1800" viewBox="0 0 600 1800" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Background -->
+  <rect width="600" height="1800" fill="#ffffff"></rect>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="600" height="200" fill="#111111"></rect>
+  <text x="300" y="105" font-size="48" text-anchor="middle" fill="#ffffff" font-family="Arial" font-weight="bold">
+    EVENT PHOTOBOOTH
+  </text>
+  <text x="300" y="155" font-size="22" text-anchor="middle" fill="#cccccc" font-family="Arial">
+    Make Your Moment Special
+  </text>
+
+  <!-- Photo Slot 1 -->
+  <rect x="50" y="240" width="500" height="400" rx="25" fill="none" stroke="#111111" stroke-width="6"></rect>
+
+  <!-- Photo Slot 2 -->
+  <rect x="50" y="690" width="500" height="400" rx="25" fill="none" stroke="#111111" stroke-width="6"></rect>
+
+  <!-- Photo Slot 3 -->
+  <rect x="50" y="1140" width="500" height="400" rx="25" fill="none" stroke="#111111" stroke-width="6"></rect>
+
+  <!-- Photo Slot 4 -->
+  <rect x="50" y="1590" width="500" height="400" rx="25" fill="none" stroke="#111111" stroke-width="6"></rect>
+
+  <!-- Footer -->
+  <rect x="0" y="1650" width="600" height="150" fill="#111111"></rect>
+  <text x="300" y="1725" font-size="26" text-anchor="middle" fill="#ffffff" font-family="Arial">
+    #YourEvent2026
+  </text>
+
+</svg>

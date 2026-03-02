@@ -1,0 +1,23 @@
+<svg width="600" height="1800" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#111"></stop>
+<stop offset="100%" stop-color="#000"></stop>
+</linearGradient>
+<mask id="m">
+<rect width="600" height="1800" fill="white"></rect>
+<rect x="50" y="260" width="500" height="360" rx="20" fill="black"></rect>
+<rect x="50" y="660" width="500" height="360" rx="20" fill="black"></rect>
+<rect x="50" y="1060" width="500" height="360" rx="20" fill="black"></rect>
+<rect x="50" y="1460" width="500" height="300" rx="20" fill="black"></rect>
+</mask>
+</defs>
+
+<rect width="600" height="1800" fill="url(#dark)" mask="url(#m)"></rect>
+
+<rect x="15" y="15" width="570" height="1770" rx="28" fill="none" stroke="#555" stroke-width="4"></rect>
+
+<text x="300" y="160" text-anchor="middle" font-size="44" fill="#fff" font-weight="bold">
+DARK AESTHETIC
+</text>
+</svg>
