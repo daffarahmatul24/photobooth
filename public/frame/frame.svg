@@ -1,38 +1,53 @@
 <svg width="600" height="1800" viewBox="0 0 600 1800" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#fff3b0"></stop>
+      <stop offset="0%" stop-color="#fff5c3"></stop>
       <stop offset="50%" stop-color="#ffd700"></stop>
       <stop offset="100%" stop-color="#c9a227"></stop>
     </linearGradient>
 
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0f3d2e"></stop>
-      <stop offset="100%" stop-color="#06281d"></stop>
+      <stop offset="0%" stop-color="#0f4c3a"></stop>
+      <stop offset="100%" stop-color="#062b20"></stop>
     </linearGradient>
+
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="blur"></feGaussianBlur>
+      <feMerge>
+        <feMergeNode in="blur"></feMergeNode>
+        <feMergeNode in="SourceGraphic"></feMergeNode>
+      </feMerge>
+    </filter>
   </defs>
 
   <rect width="600" height="1800" fill="url(#bg)"></rect>
 
-  <!-- Top Ornament -->
-  <path d="M0 0 H600 V180 Q300 260 0 180 Z" fill="#0a2c21"></path>
+  <!-- Ornamental Top -->
+  <path d="M0 0 H600 V200 Q300 320 0 200 Z" fill="#083528"></path>
 
-  <text x="300" y="110" text-anchor="middle" fill="url(#gold)" font-size="42" font-weight="bold">Eid Mubarak</text>
+  <!-- Masjid Silhouette -->
+  <path d="M0 260 
+           Q100 25 220 240 
+           Q280 25 360 240 
+           Q460 25 600 260 
+           V300 H0 Z" fill="#07291f"></path>
 
-  <text x="300" y="155" text-anchor="middle" fill="#ffffff" font-size="18">1447 Hijriyah</text>
+  <text x="300" y="100" text-anchor="middle" fill="url(#gold)" font-size="44" font-weight="bold" filter="url(#glow)">
+    Eid Mubarak
+  </text>
 
-  <!-- Hanging Lantern -->
-  <circle cx="80" cy="260" r="12" fill="url(#gold)"></circle>
-  <circle cx="520" cy="260" r="12" fill="url(#gold)"></circle>
+  <text x="300" y="145" text-anchor="middle" fill="#ffffff" font-size="18">
+    1447 Hijriyah
+  </text>
 
-  <!-- Photo Slots -->
-  <rect x="50" y="260" width="500" height="360" rx="22" fill="#ffffff"></rect>
-  <rect x="50" y="660" width="500" height="360" rx="22" fill="#ffffff"></rect>
-  <rect x="50" y="1060" width="500" height="360" rx="22" fill="#ffffff"></rect>
-  <rect x="50" y="1460" width="500" height="300" rx="22" fill="#ffffff"></rect>
+  <!-- Photo Windows -->
+  <rect x="50" y="200" width="500" height="340" rx="22" fill="#ffffff"></rect> 
+  <rect x="50" y="590" width="500" height="340" rx="22" fill="#ffffff"></rect> 
+  <rect x="50" y="980" width="500" height="340" rx="22" fill="#ffffff"></rect> 
+  <rect x="50" y="1370" width="500" height="340" rx="22" fill="#ffffff"></rect>
 
   <!-- Footer -->
-  <text x="300" y="1740" text-anchor="middle" fill="url(#gold)" font-size="22">
+  <text x="300" y="1760" text-anchor="middle" fill="url(#gold)" font-size="22">
     Selamat Hari Raya Idul Fitri
   </text>
 </svg>

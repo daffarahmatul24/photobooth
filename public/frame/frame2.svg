@@ -15,22 +15,22 @@
 
   <!-- Mosque Silhouette -->
   <path d="M0 200 
-           Q100 140 200 200 
-           Q300 80 400 200 
-           Q500 140 600 200 
-           V260 H0 Z" fill="#08172c"></path>
+           Q100 80 210 200 
+           Q300 20 400 200 
+           Q500 80 600 200 
+           V250 H0 Z" fill="#08172c"></path>
 
-  <text x="300" y="120" text-anchor="middle" fill="url(#gold)" font-size="44" font-weight="bold">Eid Mubarak</text>
+  <text x="300" y="90" text-anchor="middle" fill="url(#gold)" font-size="44" font-weight="bold">Eid Mubarak</text>
 
-  <text x="300" y="165" text-anchor="middle" fill="#ffffff" font-size="18">1447 H</text>
+  <text x="300" y="145" text-anchor="middle" fill="#ffffff" font-size="18">1447 H</text>
 
   <!-- Photo Slots -->
-  <rect x="50" y="260" width="500" height="360" rx="20" fill="#ffffff"></rect>
-  <rect x="50" y="660" width="500" height="360" rx="20" fill="#ffffff"></rect>
-  <rect x="50" y="1060" width="500" height="360" rx="20" fill="#ffffff"></rect>
-  <rect x="50" y="1460" width="500" height="300" rx="20" fill="#ffffff"></rect>
+  <rect x="50" y="200" width="500" height="340" rx="22" fill="#ffffff"></rect> 
+  <rect x="50" y="590" width="500" height="340" rx="22" fill="#ffffff"></rect> 
+  <rect x="50" y="980" width="500" height="340" rx="22" fill="#ffffff"></rect> 
+  <rect x="50" y="1370" width="500" height="340" rx="22" fill="#ffffff"></rect>
 
-  <text x="300" y="1740" text-anchor="middle" fill="url(#gold)" font-size="22">
+  <text x="300" y="1760" text-anchor="middle" fill="url(#gold)" font-size="22">
     Minal Aidzin Wal Faizin
   </text>
 </svg>

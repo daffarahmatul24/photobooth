@@ -32,8 +32,7 @@ export default function Home() {
     </button>
   );
 
-
-// load kamera
+  // load kamera
   const loadDevices = async () => {
     const devices = await navigator.mediaDevices.enumerateDevices();
     const cams = devices.filter((d) => d.kind === "videoinput");
@@ -44,7 +43,6 @@ export default function Home() {
       setSelectedDevice(cams[0].deviceId);
     }
   };
-
 
   // ---------------- Camera ----------------
   const startCamera = async () => {
@@ -64,50 +62,19 @@ export default function Home() {
 
     if (videoRef.current) {
       videoRef.current.srcObject = stream;
-      
+
       await videoRef.current.play();
-      
     }
   };
 
-  //   const startCamera = async () => {
-  //   if (streamRef.current)
-  //     streamRef.current.getTracks().forEach((t) => t.stop());
+  useEffect(() => {
+    loadDevices();
+  }, []);
 
-  //   const devices = await navigator.mediaDevices.enumerateDevices();
-
-  //   console.log("DEVICES:", devices);
-
-  //   const droidCam = devices.find(
-  //     (d) =>
-  //       d.kind === "videoinput" &&
-  //       d.label.toLowerCase().includes("droidcam")
-  //   );
-
-  //   const constraints: MediaStreamConstraints = {
-  //     video: droidCam
-  //       ? { deviceId: { exact: droidCam.deviceId } }
-  //       : { facingMode },
-  //   };
-
-  //   const stream = await navigator.mediaDevices.getUserMedia(constraints);
-
-  //   streamRef.current = stream;
-
-  //   if (videoRef.current) {
-  //     videoRef.current.srcObject = stream;
-  //     await videoRef.current.play();
-  //   }
-  // };
-
-useEffect(() => {
-  loadDevices();
-}, []);
-
-useEffect(() => {
-  startCamera();
-  return () => streamRef.current?.getTracks().forEach((t) => t.stop());
-}, [selectedDevice, facingMode]);
+  useEffect(() => {
+    startCamera();
+    return () => streamRef.current?.getTracks().forEach((t) => t.stop());
+  }, [selectedDevice, facingMode]);
 
   // ---------------- Countdown ----------------
   const runCountdown = () =>
@@ -184,39 +151,37 @@ useEffect(() => {
     }
   };
 
+  // ================= COVER DRAW FUNCTION =================
+  function drawCoverImage(
+    ctx: CanvasRenderingContext2D,
+    img: HTMLImageElement,
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+  ) {
+    const imgRatio = img.width / img.height;
+    const boxRatio = w / h;
+
+    let sx = 0,
+      sy = 0,
+      sw = img.width,
+      sh = img.height;
+
+    if (imgRatio > boxRatio) {
+      sh = img.height;
+      sw = sh * boxRatio;
+      sx = (img.width - sw) / 2;
+    } else {
+      sw = img.width;
+      sh = sw / boxRatio;
+      sy = (img.height - sh) / 2;
+    }
+
+    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  }
+
   // // ---------------- Generate Photostrip ----------------
-  // const generateStrip = async (framePath: string) => {
-  //   const canvas = document.createElement("canvas");
-  //   const ctx = canvas.getContext("2d");
-  //   if (!ctx) return;
-
-  //   const width = 600;
-  //   const height = 1800;
-  //   canvas.width = width;
-  //   canvas.height = height;
-
-  //   // Background putih
-  //   ctx.fillStyle = "white";
-  //   ctx.fillRect(0, 0, width, height);
-
-  //   // Foto
-  //   for (let i = 0; i < 4; i++) {
-  //     const img = new Image();
-  //     img.src = photos[i];
-  //     await new Promise((r) => (img.onload = r));
-  //     ctx.drawImage(img, 50, 50 + i * 430, 500, 400);
-  //   }
-
-  //   //   // Frame PNG transparan
-  //   const frame = new Image();
-  //   frame.src = framePath;
-  //   frame.crossOrigin = "anonymous"; // pastikan canvas bisa read
-  //   await new Promise((r) => (frame.onload = r));
-  //   ctx.drawImage(frame, 0, 0, width, height);
-
-  //   setFinalStrip(canvas.toDataURL("image/png"));
-  // };
-
   const generateStrip = async (framePath: string) => {
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
@@ -234,21 +199,13 @@ useEffect(() => {
     ctx.drawImage(bg, 0, 0, width, height);
 
     // 2️⃣ Clip area foto (lubang frame)
-    // const holes = [
-    // { x: 50, y: 160, w: 500, h: 360, r: 18 },
-    // { x: 50, y: 560, w: 500, h: 360, r: 18 },
-    // { x: 50, y: 960, w: 500, h: 360, r: 18 },
-    // { x: 50, y: 1359.7, w: 500, h: 360, r: 18 },
+const holes = [
+  { x: 50, y: 200, w: 500, h: 340, r: 22 },
+  { x: 50, y: 590, w: 500, h: 340, r: 22 },
+  { x: 50, y: 980, w: 500, h: 340, r: 22 },
+  { x: 50, y: 1370, w: 500, h: 340, r: 22 },
+];
 
-    // ];
-
-    //new premium
-    const holes = [
-      { x: 50, y: 260, w: 500, h: 360, r: 20 },
-      { x: 50, y: 660, w: 500, h: 360, r: 20 },
-      { x: 50, y: 1060, w: 500, h: 360, r: 20 },
-      { x: 50, y: 1460, w: 500, h: 300, r: 20 },
-    ];
 
     ctx.save();
 
@@ -274,7 +231,7 @@ useEffect(() => {
       img.src = photos[i];
       await new Promise((r) => (img.onload = r));
 
-      ctx.drawImage(img, holes[i].x, holes[i].y, holes[i].w, holes[i].h);
+      drawCoverImage(ctx, img, holes[i].x, holes[i].y, holes[i].w, holes[i].h);
     }
 
     ctx.restore();
@@ -352,7 +309,7 @@ useEffect(() => {
       )}
 
       {/* Tombol kamera */}
-      {!finalStrip && (
+      {!finalStrip &&(
         <div className="flex gap-3 mt-6 flex-wrap justify-center">
           <button
             onClick={takePhoto}
@@ -360,18 +317,23 @@ useEffect(() => {
           >
             Start 4 Photos
           </button>
+
           <button
-            onClick={() =>
+            onClick={() => {
+              // Reset selectedDevice supaya facingMode bisa dipakai
+              setSelectedDevice(null);
+              // Toggle facingMode
               setFacingMode((prev) =>
                 prev === "user" ? "environment" : "user",
-              )
-            }
+              );
+            }}
             className="bg-blue-500 px-6 py-2 rounded-full"
           >
             Switch Camera
           </button>
         </div>
       )}
+
       {/* Pilih frame setelah foto */}
       {photos.length === 4 && !selectedFrame && (
         <div className="flex flex-col items-center gap-3 mt-6 w-full max-w-md">

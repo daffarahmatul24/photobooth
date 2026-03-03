@@ -6,15 +6,15 @@
 </linearGradient>
 <mask id="m">
 <rect width="600" height="1800" fill="white"></rect>
-<rect x="50" y="260" width="500" height="360" rx="20" fill="black"></rect>
-<rect x="50" y="660" width="500" height="360" rx="20" fill="black"></rect>
-<rect x="50" y="1060" width="500" height="360" rx="20" fill="black"></rect>
-<rect x="50" y="1460" width="500" height="300" rx="20" fill="black"></rect>
+<rect x="50" y="200" width="500" height="340" rx="20" fill="black"></rect>
+<rect x="50" y="590" width="500" height="340" rx="20" fill="black"></rect>
+<rect x="50" y="980" width="500" height="340" rx="20" fill="black"></rect>
+<rect x="50" y="1370" width="500" height="340" rx="20" fill="black"></rect>
 </mask>
 </defs>
 
 <rect width="600" height="1800" fill="url(#cute)" mask="url(#m)"></rect>
 
-<text x="300" y="150" text-anchor="middle" font-size="44" fill="#ff6b81" font-weight="bold">Happy Eid</text>
-<text x="300" y="200" text-anchor="middle" font-size="22" fill="#444">Kids Edition 🎈</text>
+<text x="300" y="100" text-anchor="middle" font-size="44" fill="#ff6b81" font-weight="bold">Happy Eid</text>
+<text x="300" y="150" text-anchor="middle" font-size="22" fill="#ff6b81" font-weight="bold">1447 H</text>
 </svg>

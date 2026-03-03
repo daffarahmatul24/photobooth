@@ -1,57 +1,6 @@
-<svg
-  width="600"
-  height="1800"
-  viewBox="0 0 600 1800"
-  xmlns="http://www.w3.org/2000/svg"
-  version="1.1"
->
-  <!-- Tidak ada background agar transparan -->
+ukuran frame
 
-  <!-- Header Bar -->
-  
-
-  <!-- Photo Frames (rounded rectangles with stroke only) -->
-  <rect
-    x="50"
-    y="50"
-    width="500"
-    height="400"
-    rx="5"
-    fill="none"
-    stroke="#111"
-    stroke-width="6"
-  />
-  <rect
-    x="50"
-    y="480"
-    width="500"
-    height="400"
-    rx="5"
-    fill="none"
-    stroke="#111"
-    stroke-width="6"
-  />
-  <rect
-    x="50"
-    y="910"
-    width="500"
-    height="400"
-    rx="5"
-    fill="none"
-    stroke="#111"
-    stroke-width="6"
-  />
-  <rect
-    x="50"
-    y="1340"
-    width="500"
-    height="400"
-    rx="5"
-    fill="none"
-    stroke="#111"
-    stroke-width="6"
-  />
-
-  <!-- Footer Bar -->
-  
-</svg>
+<rect x="50" y="200" width="500" height="340" rx="22" fill="#ffffff"/> 
+  <rect x="50" y="590" width="500" height="340" rx="22" fill="#ffffff"/> 
+  <rect x="50" y="980" width="500" height="340" rx="22" fill="#ffffff"/> 
+  <rect x="50" y="1370" width="500" height="340" rx="22" fill="#ffffff"/>
